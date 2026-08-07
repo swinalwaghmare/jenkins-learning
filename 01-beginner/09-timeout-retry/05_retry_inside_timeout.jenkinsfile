@@ -1,0 +1,16 @@
+pipeline {
+    agent any 
+
+    stages {
+        stage('Retry + Timeout') {
+            steps {
+                timeout(time: 15, unit: 'SECONDS') {
+                    retry(3) {
+                        echo "Trying"
+                        sh 'sleep 8 && exit 1'
+                    }
+                }
+            }
+        }
+    }
+}

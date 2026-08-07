@@ -1,0 +1,14 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Retry Demo') {
+            steps {
+                retry(3) {
+                    echo "Running..."
+                    sh 'exit 1'
+                }
+            }
+        }
+    }
+}

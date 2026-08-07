@@ -1,0 +1,28 @@
+pipeline {
+    agent any 
+
+    environment {
+        COUNT = '0'
+    }
+
+    stages {
+        stage('Retry Demo') {
+            steps {
+                script {
+                    retry(3) {
+                        COUNT = (COUNT.toInteger() + 1).toString()
+
+                        echo "Attempt ${COUNT}"
+
+                        if (COUNT.toInteger() < 3) {
+                            error("Temporary Failure")
+                        }
+
+                        echo "Success!"
+                        
+                    }
+                }
+            }
+        }
+    }
+}

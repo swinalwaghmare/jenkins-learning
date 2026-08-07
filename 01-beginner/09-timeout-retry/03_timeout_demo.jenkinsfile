@@ -1,0 +1,13 @@
+pipeline {
+    agent any 
+
+    stages {
+        stage("Timeout Demo") {
+            steps {
+                timeout(time: 10, unit: "SECONDS") {
+                    sh 'sleep 20'
+                }
+            }
+        }
+    }
+}

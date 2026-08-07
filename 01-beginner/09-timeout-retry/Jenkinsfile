@@ -1,0 +1,18 @@
+pipeline {
+    agent any
+    stages {
+        stage('Flaky Integration Test') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    retry(3) {
+                        sh './run-integration-test.sh'
+                    }
+                }
+            }
+        }
+        stage('Deploy') {
+            options { timeout(time: 10, unit: 'MINUTES')}
+            steps { sh './deploy.sh' }
+        }
+    }
+}
