@@ -18,4 +18,3 @@ The repository follows a structured learning progression:
 ### 1️⃣ Beginner Level
 
 Learn the fundamentals of Jenkins pipelines and automation.
-
