@@ -1,8 +1,7 @@
 pipeline {
     agent {
         docker {
-            image 'maven:3.8.6-openjdk-11'
-            args '-v /root/.m2:/root/.m2'
+            image 'maven:4.0.0-rc-5-amazoncorretto-25-debian-trixie'
         }
     }
     stages {
@@ -12,7 +11,7 @@ pipeline {
                 {
                     echo "Running inside Docker container"
                     sh 'mvn --version'
-                    sh 'mvn clean package'
+                    sh 'mvn -Dmaven.repo.local=.m2/repository clean package'
                 }
             }
         }
