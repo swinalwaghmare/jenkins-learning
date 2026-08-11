@@ -1,0 +1,20 @@
+pipeline {
+    agent {
+        docker {
+            image 'maven:3.8.6-openjdk-11'
+            args '-v /root/.m2:/root/.m2'
+        }
+    }
+    stages {
+        stage('Build') {
+            steps {
+                dir('sample-apps/java-app')
+                {
+                    echo "Running inside Docker container"
+                    sh 'mvn --version'
+                    sh 'mvn clean package'
+                }
+            }
+        }
+    }
+}
