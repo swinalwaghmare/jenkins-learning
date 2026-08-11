@@ -1,0 +1,41 @@
+pipeline {
+    agent any 
+    stage('Build') {
+        steps {
+            echo "Building Project..."
+        }
+    }
+    stage('Deploy Staging') {
+        when {
+            branch 'develop'
+        }
+
+        steps {
+            echo "Deploying to staging..."
+        }
+    }
+
+    stage('Deploy Production') {
+        when {
+            allOf { //all conditions must be true
+                branch 'main'
+                environment name: 'AUTO_DEPLOY', value: 'true'
+            }
+        }
+
+        steps {
+            echo 'Deploying to Production'
+        }
+    }
+
+    stage('feature branch') {
+        when {
+            expression { 
+                env.GIT_BRANCH.startsWith('feature/') 
+            }
+        }
+        steps { 
+            echo 'Building feature branch...' 
+        }
+    }
+}
