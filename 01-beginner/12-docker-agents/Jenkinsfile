@@ -11,7 +11,7 @@ pipeline {
                 {
                     echo "Running inside Docker container"
                     sh 'mvn --version'
-                    sh 'mvn clean package'
+                    sh 'mvn -Dmaven.repo.local=.m2/repository clean package'
                 }
             }
         }
