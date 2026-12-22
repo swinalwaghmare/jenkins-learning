@@ -1,0 +1,37 @@
+// Declarative pipeline: builds a small Maven project inside a Docker container
+pipeline {
+    agent {
+        docker {
+            // Container image with Maven 3.8.6 and JDK 11
+            image 'maven:3.8.6-openjdk-11'
+            // Cache dependencies on the EC2 host (host_path:container_path)
+            args '-v /var/lib/jenkins/.m2
+        }
+    }
+    stages {
+        // Stage 1: generate a minimal pom.xml in the workspace
+        stage('Prepare') {
+            steps {
+                // writeFile creates a file with the given text
+                writeFile file: 'pom.xml',
+                text: '''
+                <project xmlns="http://maven.apache.org/POM/4.0.0">
+                <modelVersion>4.0.0</modelVersion>
+                <groupId>lab</groupId>
+                <artifactId>demo</artifactId>
+                <version>1.0</version>
+                <properties><maven.compiler.release>11</maven.compiler.release></properties>
+                </project>'''
+            }
+        }
+        // Stage 2: check the environment and build
+        stage('Build') {
+            steps {
+                sh 'id'              // shows which user the container runs as
+                sh 'mvn --version'   // confirms the Maven and Java versions
+                // Delete old output and package a JAR, using the mounted cache
+                sh 'mvn clean package'
+            }
+        }
+    }
+}
