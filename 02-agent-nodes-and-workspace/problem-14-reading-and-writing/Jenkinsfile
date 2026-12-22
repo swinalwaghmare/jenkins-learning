@@ -1,0 +1,28 @@
+pipeline {
+    agent any 
+    stages {
+        stage("Version Management") {
+            steps {
+                writeFile file: 'version.txt', text: "1.0.${BUILD_NUMBER}"
+                writeFile file: 'Dockerfile',  text: '''
+                FROM alpine:3.20
+                COPY version.txt /version.txt
+                CMD ["cat", "/version.txt"]
+                '''
+                script {
+                    def version = readFile('version.txt').trim()
+                    echo "App version:${version}"
+                    env.APP_VERSION = version
+                }
+            }
+        }
+        stage("Use Version") {
+            steps {
+                echo "Building version: ${env.APP_VERSION}"
+                sh 'docker build -t myapp:${APP_VERSION} .'
+                sh 'docker run --rm myapp:${APP_VERSION}'
+                archiveArtifacts artifacts: 'version.txt'
+            }
+        }
+    }
+}
