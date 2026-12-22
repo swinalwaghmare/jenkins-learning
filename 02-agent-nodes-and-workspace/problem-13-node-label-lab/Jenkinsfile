@@ -1,0 +1,42 @@
+pipeline {
+    agent none
+    stages {
+        stage('Build on Linux') {
+            agent { label 'linux-node'}
+            steps {
+                writeFile file: 'pom.xml',
+                text: '''
+                <project xmlns="http://maven.apache.org/POM/4.0.0">
+                  <modelVersion>4.0.0</modelVersion>
+                  <groupId>lab</groupId>
+                  <artifactId>demo</artifactId>
+                  <version>1.0</version>
+                </project>
+                '''
+                writeFile file: 'deploy.sh',
+                text: '''
+                #!/bin/sh
+                echo "Deploying on $(hostname)"
+                ls -l target/*.jar
+                '''
+                sh 'mvn clean package'
+                stash name: 'src', includes: 'pom.xml'
+                stash name: 'release', includes: 'deploy.sh,target/*.jar'
+            }
+        }
+        stage('Test on windows') {
+            agent { label 'window-node' }
+            steps {
+                unstash 'src'
+                bat 'mvn test'
+            }
+        }
+        stage('Deploy') {
+            agent { label 'deploy-node' }
+            steps {
+                unstash 'release'
+                sh 'chmod +x deploy.sh && ./deploy.sh'
+            }
+        }
+    }
+}
