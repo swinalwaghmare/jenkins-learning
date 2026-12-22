@@ -5,7 +5,7 @@ pipeline {
             // Container image with Maven 3.8.6 and JDK 11
             image 'maven:3.8.6-openjdk-11'
             // Cache dependencies on the EC2 host (host_path:container_path)
-            args '-v /var/lib/jenkins/.m2'
+            args '-v /var/lib/jenkins/.m2:/var/maven/.m2'
         }
     }
     stages {
