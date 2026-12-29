@@ -34,18 +34,18 @@ pipeline {
                 '''
                 writeFile file: 'src/main/java/App.java', 
                 text:
-                '''public class App {
+                '''
+                public class App {
                     public static void main(String[] args) {
                         boolean test = args.length > 0 && args[0].equals("--test");
                         System.out.println(test ? "Self-test passed" : "App running");
                     }
                 }
                 '''
+                  
                 sh 'mvn clean package -DskipTests'
-                stash includes: 'target/*.jar' name: 'app-jar'
+                stash includes: 'target/*.jar', name: 'app-jar'
             }
         }
-
-        
     }
 }
