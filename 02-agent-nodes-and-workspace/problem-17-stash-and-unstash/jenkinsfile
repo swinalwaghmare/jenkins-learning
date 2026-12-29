@@ -55,5 +55,13 @@ pipeline {
                 sh 'java -jar target/app.jar --test'
             }
         }
+        stage('Deploy') {
+            agent { label 'deploy-node' }
+            steps {
+                deleteDir()
+                unstash 'app-jar'
+                sh 'cp target/app.jar /opt/deployments/'
+            }
+        }
     }
 }
