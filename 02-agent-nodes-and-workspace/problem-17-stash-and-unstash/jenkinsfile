@@ -32,7 +32,7 @@ pipeline {
                   </build>
                 </project>
                 '''
-                writeFile: 'src/main/java/App.java', 
+                writeFile file: 'src/main/java/App.java', 
                 text:
                 '''public class App {
                     public static void main(String[] args) {
