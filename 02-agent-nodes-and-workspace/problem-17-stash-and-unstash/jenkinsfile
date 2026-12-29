@@ -47,5 +47,13 @@ pipeline {
                 stash includes: 'target/*.jar', name: 'app-jar'
             }
         }
+        stage('Test') {
+            agent { label 'test-node' }
+            steps {
+                deleteDir()
+                unstash 'app-jar'
+                sh 'java -jar target/app.jar --test'
+            }
+        }
     }
 }
